@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Muhammad Manan Azhar: portfolio
 
-## Getting Started
+This is my personal portfolio, built with Next.js 16 (App Router) and Tailwind CSS v4.
 
-First, run the development server:
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Edit content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All copy is in `src/content.ts`: profile, work history, projects, skills and training. Swap these files in `public/` to update them:
 
-## Learn More
+- `manan.png`: the portrait
+- `Muhammad-Manan-Azhar-Resume.pdf`: the resume download
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy to Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Push this folder to a GitHub repo.
+2. Import the repo in Vercel. No configuration needed.
+3. After the first deploy, set `profile.siteUrl` in `src/content.ts` to your real URL so social previews resolve.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Optional: "Ask about my work" assistant
 
-## Deploy on Vercel
+The site includes an assistant (`src/app/api/ask/route.ts`) that answers visitor questions from `src/content.ts` using the Claude API. It only appears once a key is set:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+ANTHROPIC_API_KEY=sk-ant-...
+# optional, defaults to claude-haiku-5-5
+ANTHROPIC_MODEL=claude-haiku-5-5
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Add these under Vercel's Environment Variables, then redeploy. The page checks for the key at build time, so the section shows up after the next build.
+
+## Structure
+
+```
+src/
+  content.ts              all site copy
+  app/
+    layout.tsx            metadata, fonts
+    page.tsx              page composition and contact section
+    globals.css           design tokens and component styles
+    api/ask/route.ts      Claude-backed Q&A endpoint
+  components/
+    Nav.tsx  Hero.tsx  WorkGraph.tsx  Projects.tsx  Skills.tsx  AskWidget.tsx
+```
