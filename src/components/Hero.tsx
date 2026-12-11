@@ -2,7 +2,7 @@ import Image from "next/image";
 import { profile } from "@/content";
 
 // The headline is split into lines so each can rise in on load.
-const lines = ["I build full stack", "products with Next.js", "and Node.js, plus", "mobile apps with Flutter."];
+const lines = ["I build full stack", "products with Next.js", "and Node.js, and", "ship apps with Flutter."];
 
 export default function Hero() {
   return (

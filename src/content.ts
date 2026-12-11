@@ -3,9 +3,9 @@
 export const profile = {
   name: "Muhammad Manan Azhar",
   shortName: "Manan",
-  role: "Full Stack & Mobile Engineer",
+  role: "Full Stack Engineer",
   headline:
-    "I build full stack products with Next.js and Node.js, and cross-platform mobile apps with Flutter.",
+    "I build full stack products with Next.js and Node.js, and ship mobile apps with Flutter.",
   intro:
     "2+ years shipping and maintaining production apps for US and international clients: web backends, Flutter mobile apps shipped to the App Store, Stripe Connect payments, and the post-launch work that keeps a live product healthy. Based in Lahore, working remotely.",
   status: "Open to remote full stack and AI engineering roles",
